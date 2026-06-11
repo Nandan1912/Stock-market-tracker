@@ -1,0 +1,473 @@
+/* ============================================================
+   STOCK TRACKER - STUDENT PROJECT CSS
+   Raw CSS only -- no Bootstrap, no Tailwind.
+   Color scheme: dark navy + blue + white, simple box layouts.
+   ============================================================ */
+
+/* ---- IMPORTS & RESET ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    background-color: #f0f2f5;
+    color: #222;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ---- HEADER ---- */
+header {
+    background-color: #0b3c5d;
+    color: white;
+    padding: 18px 20px;
+    border-bottom: 3px solid #328cc1;
+}
+
+.header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-icon {
+    font-size: 36px;
+    line-height: 1;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.header-subtitle {
+    font-size: 13px;
+    color: #90c3e0;
+    margin-top: 3px;
+}
+
+/* ---- LAYOUT CONTAINER ---- */
+.container {
+    max-width: 1060px;
+    margin: 22px auto;
+    padding: 0 16px;
+}
+
+/* ---- GRID ROW + COLS ---- */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.col {
+    flex: 1;
+    min-width: 280px;
+}
+
+/* ---- CARD ---- */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #dde1e7;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #0b3c5d;
+    border-bottom: 2px solid #d0e8f5;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+/* ---- ERROR BANNER ---- */
+/* Student note: this shows at the top of the page when something fails */
+.error-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: #fff0f0;
+    border-left: 5px solid #e53935;
+    color: #5f2120;
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    gap: 10px;
+}
+
+.error-div button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #5f2120;
+    line-height: 1;
+    flex-shrink: 0;
+    padding: 0 4px;
+}
+
+.error-div button:hover {
+    color: #b71c1c;
+}
+
+/* ---- SEARCH BOX ---- */
+.search-box {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid #b0bec5;
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-box input:focus {
+    border-color: #328cc1;
+}
+
+.search-box button {
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    background-color: #328cc1;
+    color: white;
+    border: 1px solid #328cc1;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.search-box button:hover {
+    background-color: #0b3c5d;
+    border-color: #0b3c5d;
+}
+
+/* ---- QUICK TICKER CHIPS ---- */
+.quick-tickers {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.quick-label {
+    font-size: 12px;
+    color: #777;
+    margin-right: 2px;
+}
+
+.ticker-chip {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #e8f4fd;
+    color: #0b3c5d;
+    border: 1px solid #b0d4eb;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.ticker-chip:hover {
+    background-color: #328cc1;
+    color: white;
+    border-color: #328cc1;
+}
+
+/* ---- STOCK DETAILS CARD ---- */
+.details-card {
+    background-color: #f8fbfd;
+    border: 1px solid #c5dff0;
+    border-radius: 5px;
+    padding: 16px;
+    margin-top: 8px;
+}
+
+.details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.details-header h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0b3c5d;
+    margin: 0;
+}
+
+/* Green/red tag showing % change */
+.change-tag {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.change-tag.negative {
+    background-color: #fdecea;
+    color: #c62828;
+}
+
+/* Large price display */
+.price-big {
+    font-size: 34px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 8px 0 14px;
+}
+
+/* 2-column grid for the detail stats */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.detail-item {
+    background-color: white;
+    border: 1px solid #e0eaf2;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+.detail-label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.detail-value {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* ---- BUTTONS ---- */
+.btn-success {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    width: 100%;
+}
+
+.btn-success:hover {
+    background-color: #1b5e20;
+}
+
+.btn-primary {
+    background-color: #0b3c5d;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.btn-primary:hover {
+    background-color: #051e30;
+}
+
+/* Small red delete button used in lists */
+.btn-danger-small {
+    background-color: #e53935;
+    color: white;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.btn-danger-small:hover {
+    background-color: #b71c1c;
+}
+
+/* ---- LISTS (watchlist + alerts) ---- */
+.list-group {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #e8ecf0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.list-group li {
+    padding: 9px 12px;
+    border-bottom: 1px solid #e8ecf0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.list-group li:last-child {
+    border-bottom: none;
+}
+
+.list-group li:nth-child(even) {
+    background-color: #fafbfc;
+}
+
+/* Italicized placeholder text when list is empty */
+.loading-text {
+    color: #aaa;
+    font-style: italic;
+    font-size: 13px;
+    justify-content: center !important;
+}
+
+/* ---- ALERT FORM ---- */
+.form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 0; /* prevents overflow in flex */
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #b0bec5;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #328cc1;
+}
+
+.sub-heading {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    margin: 14px 0 8px;
+}
+
+/* ---- CHART CARD ---- */
+.chart-card {
+    width: 100%;
+}
+
+.chart-subtitle {
+    font-size: 13px;
+    color: #888;
+    margin: -8px 0 16px;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 280px;
+    width: 100%;
+}
+
+/* ---- FOOTER ---- */
+footer {
+    text-align: center;
+    padding: 18px 20px;
+    background-color: #0b3c5d;
+    color: #90c3e0;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+footer a {
+    color: #90c3e0;
+    text-decoration: underline;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* ---- RESPONSIVE: stack columns on small screens ---- */
+@media (max-width: 640px) {
+    .row {
+        flex-direction: column;
+    }
+
+    .col {
+        min-width: 100%;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .price-big {
+        font-size: 28px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

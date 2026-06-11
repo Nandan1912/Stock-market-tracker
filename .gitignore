@@ -1,0 +1,12 @@
+/target/
+/.vscode/
+*.class
+*.jar
+*.war
+*.ear
+.project
+.classpath
+.settings/
+/bin/
+.tmp/
+.DS_Store

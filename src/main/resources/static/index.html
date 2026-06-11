@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A real-time stock price tracker built with Java Spring Boot, MySQL, and vanilla JavaScript. Student portfolio project.">
+    <title>My Stock Price Tracker | Student Portfolio Project</title>
+
+    <!-- Load our own stylesheet (no Bootstrap or Tailwind -- raw CSS only) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js loaded from CDN so we don't need to manage it as a local file -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-inner">
+            <div class="header-title">
+                <span class="header-icon">&#x1F4C8;</span>
+                <div>
+                    <h1>My Stock Price Tracker</h1>
+                    <p class="header-subtitle">Java Spring Boot + MySQL + Alpha Vantage &mdash; Student Portfolio Project</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="container">
+
+        <!-- Error alert bar -- shown/hidden by JavaScript when API calls fail -->
+        <!-- Student note: this div shows errors dynamically when fetch fails -->
+        <div id="errorAlert" class="error-div" style="display: none;" role="alert">
+            <span id="errorMessage">Something went wrong.</span>
+            <button onclick="closeError()" title="Close error" aria-label="Close error">&times;</button>
+        </div>
+
+        <!-- ===== TOP ROW: Search + Watchlist + Alerts ===== -->
+        <div class="row">
+
+            <!-- LEFT CARD: Search + Stock Details -->
+            <div class="col card" id="searchCard">
+                <h2>&#x1F50D; Search a Stock</h2>
+
+                <!-- Search input box + button -->
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="tickerInput"
+                        placeholder="Enter ticker: AAPL, TSLA, MSFT..."
+                        maxlength="10"
+                        onkeydown="if(event.key==='Enter') searchStockData()"
+                        autocomplete="off"
+                        autocapitalize="characters"
+                    />
+                    <button id="searchBtn" onclick="searchStockData()">Search</button>
+                </div>
+
+                <!-- Quick ticker buttons for convenience -->
+                <div class="quick-tickers">
+                    <span class="quick-label">Quick:</span>
+                    <button class="ticker-chip" onclick="quickSearch('AAPL')">AAPL</button>
+                    <button class="ticker-chip" onclick="quickSearch('TSLA')">TSLA</button>
+                    <button class="ticker-chip" onclick="quickSearch('MSFT')">MSFT</button>
+                    <button class="ticker-chip" onclick="quickSearch('GOOGL')">GOOGL</button>
+                    <button class="ticker-chip" onclick="quickSearch('AMZN')">AMZN</button>
+                </div>
+
+                <!-- Stock details panel -- hidden until a search is done -->
+                <div id="stockDetailsCard" class="details-card" style="display: none;">
+                    <div class="details-header">
+                        <h3 id="detailTicker">--</h3>
+                        <span id="detailChangeTag" class="change-tag">0.00%</span>
+                    </div>
+
+                    <div class="price-big" id="detailPrice">$0.00</div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Change</span>
+                            <span class="detail-value" id="detailChange">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Day High</span>
+                            <span class="detail-value" id="detailHigh">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Day Low</span>
+                            <span class="detail-value" id="detailLow">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Open</span>
+                            <span class="detail-value" id="detailOpen">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Prev Close</span>
+                            <span class="detail-value" id="detailPrevClose">--</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Volume</span>
+                            <span class="detail-value" id="detailVolume">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Add to watchlist button -->
+                    <button class="btn-success" id="addWatchlistBtn" onclick="addCurrentToWatchlist()">
+                        + Add to Watchlist
+                    </button>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Watchlist + Alerts stacked -->
+            <div class="col" id="rightColumn">
+
+                <!-- WATCHLIST CARD -->
+                <div class="card" id="watchlistCard">
+                    <h2>&#x2605; My Watchlist</h2>
+                    <!-- Student note: this list gets populated by loadWatchlist() on page load -->
+                    <ul id="watchlistContainer" class="list-group">
+                        <li class="loading-text">Loading watchlist...</li>
+                    </ul>
+                </div>
+
+                <!-- PRICE ALERT CARD -->
+                <div class="card" id="alertCard">
+                    <h2>&#x1F514; Price Alerts</h2>
+
+                    <!-- Alert creation form -->
+                    <form id="alertForm" onsubmit="createNewAlert(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="alertTicker">Ticker Symbol</label>
+                                <input
+                                    type="text"
+                                    id="alertTicker"
+                                    placeholder="e.g. AAPL"
+                                    maxlength="10"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group">
+                                <label for="alertPrice">Target Price ($)</label>
+                                <input
+                                    type="number"
+                                    id="alertPrice"
+                                    step="0.01"
+                                    min="0.01"
+                                    placeholder="e.g. 200.00"
+                                    required
+                                />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Alert</button>
+                    </form>
+
+                    <!-- Active alerts list -->
+                    <h3 class="sub-heading">Active Alerts</h3>
+                    <ul id="alertsList" class="list-group">
+                        <li class="loading-text">Loading alerts...</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===== BOTTOM ROW: Chart ===== -->
+        <div class="row">
+            <div class="col card chart-card">
+                <h2>&#x1F4CA; Price History &mdash; Last 7 Trading Days</h2>
+                <p class="chart-subtitle" id="chartTickerLabel">
+                    Search for a stock above to see its price history chart.
+                </p>
+                <!-- canvas element -- Chart.js draws inside this -->
+                <div class="chart-wrapper">
+                    <canvas id="historyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>
+            &copy; 2026 Student Stock Tracker &nbsp;|&nbsp;
+            Built with Java 17, Spring Boot 3, MySQL 8 &amp; Chart.js &nbsp;|&nbsp;
+            Stock data provided by <a href="https://www.alphavantage.co" target="_blank" rel="noopener">Alpha Vantage</a> (free tier: 25 requests/day)
+        </p>
+    </footer>
+
+    <!-- Load our JavaScript (must be after the HTML elements so getElementById works) -->
+    <script src="app.js"></script>
+
+</body>
+</html>
